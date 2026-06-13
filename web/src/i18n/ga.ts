@@ -295,7 +295,9 @@ export const ga: Translations = {
     nameRule:
       "Litreacha cás íochtair, digití, _ agus - amháin; caithfidh tús a chur le litir nó digit; suas le 64 carachtar.",
     invalidName: "Ainm próifíle neamhbhailí",
-    cloneFromDefault: "Clónáil cumraíocht ón bpróifíl réamhshocraithe",
+    cloneFrom: "Clónáil cumraíocht ón bpróifíl",
+
+    cloneFromNone: "Dada (folamh)",
     allProfiles: "Próifílí",
     noProfiles: "Níor aimsíodh próifílí.",
     defaultBadge: "réamhshocraithe",

@@ -287,7 +287,9 @@ export const tr: Translations = {
     nameRule:
       "Yalnızca küçük harfler, rakamlar, _ ve - kullanılabilir; harf veya rakamla başlamalı; en fazla 64 karakter.",
     invalidName: "Geçersiz profil adı",
-    cloneFromDefault: "Varsayılan profilden yapılandırmayı klonla",
+    cloneFrom: "Profilden yapılandırmayı klonla",
+
+    cloneFromNone: "Hiçbiri (boş)",
     allProfiles: "Profiller",
     noProfiles: "Profil bulunamadı.",
     defaultBadge: "varsayılan",

@@ -287,7 +287,9 @@ export const it: Translations = {
     nameRule:
       "Solo lettere minuscole, cifre, _ e -; deve iniziare con una lettera o cifra; fino a 64 caratteri.",
     invalidName: "Nome del profilo non valido",
-    cloneFromDefault: "Clona la configurazione dal profilo predefinito",
+    cloneFrom: "Clona configurazione dal profilo",
+
+    cloneFromNone: "Nessuno (vuoto)",
     allProfiles: "Profili",
     noProfiles: "Nessun profilo trovato.",
     defaultBadge: "predefinito",

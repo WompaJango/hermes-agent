@@ -312,7 +312,7 @@ export default function ProfilesPage() {
   // Create modal
   const [createModalOpen, setCreateModalOpen] = useState(false);
   const [newName, setNewName] = useState("");
-  const [cloneFromDefault, setCloneFromDefault] = useState(true);
+  const [cloneFrom, setCloneFrom] = useState<string | null>(null);
   const [cloneAll, setCloneAll] = useState(false);
   const [noSkills, setNoSkills] = useState(false);
   const [newDescription, setNewDescription] = useState("");
@@ -429,7 +429,7 @@ export default function ProfilesPage() {
     }
     setCreating(true);
     try {
-      const cloning = cloneAll || cloneFromDefault;
+      const cloning = cloneAll || cloneFrom !== null;
       const picked = modelChoice
         ? modelChoices?.find(
             (c) => `${c.provider}\u0000${c.model}` === modelChoice,
@@ -437,7 +437,7 @@ export default function ProfilesPage() {
         : undefined;
       const res = await api.createProfile({
         name,
-        clone_from_default: cloneAll ? false : cloneFromDefault,
+        clone_from: cloning ? cloneFrom : null,
         clone_all: cloneAll,
         no_skills: cloning ? false : noSkills,
         description: newDescription.trim() || undefined,
@@ -455,7 +455,7 @@ export default function ProfilesPage() {
       setNewDescription("");
       setNoSkills(false);
       setCloneAll(false);
-      setCloneFromDefault(true);
+      setCloneFrom(null);
       setModelChoice("");
       setCreateModalOpen(false);
       load();
@@ -770,9 +770,9 @@ export default function ProfilesPage() {
     return () => {
       setEnd(null);
     };
-  }, [setEnd, t.common.create, loading, navigate]);
+  }, [setEnd, navigate]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const cloning = cloneAll || cloneFromDefault;
+  const cloning = cloneAll || cloneFrom !== null;
 
   if (loading) {
     return (
@@ -909,22 +909,21 @@ export default function ProfilesPage() {
                   {L.advancedOptions}
                 </legend>
 
-                <div className="flex items-center gap-2.5">
-                  <Checkbox
-                    checked={cloneFromDefault}
-                    id="clone-from-default"
+                <div className="grid gap-2">
+                  <Label htmlFor="clone-from">{t.profiles.cloneFrom}</Label>
+                  <Select
+                    id="clone-from"
+                    value={cloneFrom ?? ""}
                     disabled={cloneAll}
-                    onCheckedChange={(checked) =>
-                      setCloneFromDefault(checked === true)
-                    }
-                  />
-
-                  <Label
-                    className="font-mondwest normal-case tracking-normal text-sm cursor-pointer"
-                    htmlFor="clone-from-default"
+                    onValueChange={(v) => setCloneFrom(v || null)}
                   >
-                    {t.profiles.cloneFromDefault}
-                  </Label>
+                    <SelectOption value="">{t.profiles.cloneFromNone}</SelectOption>
+                    {profiles.map((profile) => (
+                      <SelectOption key={profile.name} value={profile.name}>
+                        {profile.name}
+                      </SelectOption>
+                    ))}
+                  </Select>
                 </div>
 
                 <div className="flex items-center gap-2.5">

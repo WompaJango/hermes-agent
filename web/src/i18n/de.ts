@@ -287,7 +287,9 @@ export const de: Translations = {
     nameRule:
       "Nur Kleinbuchstaben, Ziffern, _ und -; muss mit einem Buchstaben oder einer Ziffer beginnen; maximal 64 Zeichen.",
     invalidName: "Ungültiger Profilname",
-    cloneFromDefault: "Konfiguration vom Standardprofil klonen",
+    cloneFrom: "Konfiguration klonen von",
+
+    cloneFromNone: "Keine (leer)",
     allProfiles: "Profile",
     noProfiles: "Keine Profile gefunden.",
     defaultBadge: "Standard",
